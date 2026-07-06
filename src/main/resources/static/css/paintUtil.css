@@ -1,0 +1,52 @@
+/* 캡처 그림판 공통 — 색상 선택 */
+.paint-color-picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.paint-color-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+    white-space: nowrap;
+}
+
+.paint-color-swatches {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.paint-color-swatch {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.paint-color-swatch-light {
+    border-color: #ccc;
+}
+
+.paint-color-swatch.active {
+    border-color: #2c3e50;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2c3e50;
+}
+
+.paint-color-input {
+    width: 32px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    background: none;
+}

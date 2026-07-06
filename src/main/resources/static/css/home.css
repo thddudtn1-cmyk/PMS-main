@@ -1,0 +1,678 @@
+/* 하나생명 SFA 메인 랜딩 페이지 */
+:root {
+    --hana-green: #009178;
+    --hana-green-dark: #007a66;
+    --hana-green-light: #e8f5f2;
+    --hana-gold: #c5a572;
+    --hana-gold-light: #f5efe4;
+    --hana-text: #1a1a1a;
+    --hana-text-muted: #5c6670;
+    --hana-border: #e2e8e6;
+    --hana-bg: #f7faf9;
+    --hana-white: #ffffff;
+    --hana-shadow: 0 4px 24px rgba(0, 80, 65, 0.08);
+    --hana-radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    color: var(--hana-text);
+    background: var(--hana-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.hana-site {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── 헤더 ── */
+.hana-header {
+    background: var(--hana-white);
+    border-bottom: 1px solid var(--hana-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.hana-header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.hana-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--hana-text);
+    flex-shrink: 0;
+}
+
+.hana-logo-mark {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--hana-green) 0%, var(--hana-green-dark) 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -1px;
+    box-shadow: 0 2px 8px rgba(0, 145, 120, 0.35);
+}
+
+.hana-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.hana-logo-text strong {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--hana-green-dark);
+    letter-spacing: -0.3px;
+}
+
+.hana-logo-text span {
+    font-size: 11px;
+    color: var(--hana-text-muted);
+    font-weight: 500;
+}
+
+.hana-gnb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+}
+
+.hana-gnb a {
+    padding: 8px 16px;
+    color: var(--hana-text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.hana-gnb a:hover {
+    background: var(--hana-green-light);
+    color: var(--hana-green-dark);
+}
+
+.hana-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* 헤더 내 앱 메뉴 재배치 */
+.hana-header-actions .app-main-menu {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+}
+
+.hana-header-actions .app-login-btn {
+    background: var(--hana-green);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(0, 145, 120, 0.25);
+}
+
+.hana-header-actions .app-login-btn:hover {
+    background: var(--hana-green-dark);
+}
+
+.hana-header-actions .app-logged-in-menu {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.hana-header-actions .app-user-role-badge {
+    background: var(--hana-green-light);
+    color: var(--hana-green-dark);
+    border: 1px solid rgba(0, 145, 120, 0.2);
+    border-radius: 8px;
+}
+
+.hana-header-actions .bug-report-main-btn {
+    background: #e74c3c !important;
+    border-radius: 8px !important;
+}
+
+.hana-header-actions .wbs-main-btn {
+    background: var(--hana-green) !important;
+    border-radius: 8px !important;
+}
+
+.hana-header-actions .app-logout-btn {
+    border-radius: 8px;
+}
+
+/* ── 히어로 ── */
+.hana-hero {
+    background: linear-gradient(135deg, var(--hana-green-dark) 0%, var(--hana-green) 50%, #00a88a 100%);
+    color: #fff;
+    padding: 72px 24px 88px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hana-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hana-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(to top, var(--hana-bg), transparent);
+    pointer-events: none;
+}
+
+.hana-hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.hana-hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.hana-hero h1 {
+    margin: 0 0 16px;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -1px;
+}
+
+.hana-hero h1 em {
+    font-style: normal;
+    color: var(--hana-gold);
+}
+
+.hana-hero-desc {
+    font-size: 17px;
+    opacity: 0.92;
+    margin: 0 0 32px;
+    max-width: 480px;
+    line-height: 1.7;
+}
+
+.hana-hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hana-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hana-btn:hover {
+    transform: translateY(-2px);
+}
+
+.hana-btn-primary {
+    background: #fff;
+    color: var(--hana-green-dark);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.hana-btn-primary:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+}
+
+.hana-btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.hana-btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+}
+
+.hana-hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hana-hero-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 28px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+}
+
+.hana-hero-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-bottom: 16px;
+    letter-spacing: 0.3px;
+}
+
+.hana-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.hana-stat-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+}
+
+.hana-stat-item strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--hana-gold);
+}
+
+.hana-stat-item span {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* ── 공지 바 ── */
+.hana-notice-bar {
+    max-width: 1200px;
+    margin: -40px auto 0;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.hana-notice-inner {
+    background: var(--hana-white);
+    border-radius: var(--hana-radius);
+    box-shadow: var(--hana-shadow);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-left: 4px solid var(--hana-gold);
+}
+
+.hana-notice-label {
+    background: var(--hana-gold-light);
+    color: #8a7348;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.hana-notice-text {
+    font-size: 14px;
+    color: var(--hana-text-muted);
+    flex: 1;
+}
+
+.hana-notice-text strong {
+    color: var(--hana-text);
+}
+
+/* ── 서비스 카드 ── */
+.hana-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 24px;
+}
+
+.hana-section-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.hana-section-header h2 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--hana-text);
+    letter-spacing: -0.5px;
+}
+
+.hana-section-header p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--hana-text-muted);
+}
+
+.hana-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.hana-feature-card {
+    background: var(--hana-white);
+    border-radius: var(--hana-radius);
+    padding: 32px 28px;
+    box-shadow: var(--hana-shadow);
+    border: 1px solid var(--hana-border);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+}
+
+.hana-feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--hana-green), var(--hana-gold));
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+
+.hana-feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 80, 65, 0.12);
+}
+
+.hana-feature-card:hover::before {
+    opacity: 1;
+}
+
+.hana-feature-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.hana-feature-icon.bug {
+    background: #fdecea;
+}
+
+.hana-feature-icon.wbs {
+    background: var(--hana-green-light);
+}
+
+.hana-feature-icon.stats {
+    background: var(--hana-gold-light);
+}
+
+.hana-feature-card h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--hana-text);
+}
+
+.hana-feature-card p {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: var(--hana-text-muted);
+    line-height: 1.65;
+}
+
+.hana-feature-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.hana-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--hana-bg);
+    color: var(--hana-text-muted);
+}
+
+/* ── 이용 안내 ── */
+.hana-guide {
+    background: var(--hana-white);
+    border-top: 1px solid var(--hana-border);
+    border-bottom: 1px solid var(--hana-border);
+}
+
+.hana-guide-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    counter-reset: step;
+}
+
+.hana-guide-step {
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+    counter-increment: step;
+}
+
+.hana-guide-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 60%;
+    background: var(--hana-border);
+}
+
+.hana-guide-step-num {
+    width: 36px;
+    height: 36px;
+    background: var(--hana-green);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0 auto 14px;
+}
+
+.hana-guide-step h4 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.hana-guide-step p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--hana-text-muted);
+}
+
+/* ── 푸터 ── */
+.hana-footer {
+    background: #1e2d2a;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: auto;
+}
+
+.hana-footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 24px;
+}
+
+.hana-footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 24px;
+}
+
+.hana-footer-brand strong {
+    display: block;
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.hana-footer-brand p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.hana-footer-links {
+    display: flex;
+    gap: 24px;
+}
+
+.hana-footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.hana-footer-links a:hover {
+    color: var(--hana-gold);
+}
+
+.hana-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* ── 반응형 ── */
+@media (max-width: 960px) {
+    .hana-hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hana-hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hana-hero-cta {
+        justify-content: center;
+    }
+
+    .hana-hero-visual {
+        order: -1;
+    }
+
+    .hana-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hana-guide-steps {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hana-guide-step:nth-child(2)::after {
+        display: none;
+    }
+
+    .hana-gnb {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .hana-hero h1 {
+        font-size: 28px;
+    }
+
+    .hana-guide-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .hana-guide-step::after {
+        display: none !important;
+    }
+
+    .hana-footer-top {
+        flex-direction: column;
+    }
+}

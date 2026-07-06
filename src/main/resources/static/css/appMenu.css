@@ -1,0 +1,181 @@
+/* 앱 메인 메뉴 (버그리포트 / WBS) */
+.app-main-menu {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 9999999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+/* ── 로그인 전: 로그인 버튼만 ── */
+.app-login-btn {
+    background-color: #2c3e50;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+}
+
+.app-login-btn:hover {
+    background-color: #3d5166;
+    transform: scale(1.03);
+    transition: all 0.2s;
+}
+
+/* ── 로그인 후: 역할 | 버그리포트 | WBS | 로그아웃 가로 배치 ── */
+.app-logged-in-menu {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.app-user-role-badge {
+    display: none;
+    align-items: center;
+    align-self: flex-start;
+    padding: 10px 14px;
+    background: #2c3e50;
+    color: #f1c40f;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 5px;
+    white-space: nowrap;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-logout-btn {
+    align-self: flex-start;
+    background-color: #fff;
+    color: #c0392b;
+    border: 1px solid #e0b4b0;
+    padding: 10px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.12);
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+.app-logout-btn:hover {
+    background-color: #fdecea;
+    transform: scale(1.03);
+    transition: all 0.2s;
+}
+
+.app-menu-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    align-self: flex-start;
+}
+
+.app-main-menu .bug-report-main-btn,
+.app-main-menu .wbs-main-btn {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    min-width: 148px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.app-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 6px;
+    min-width: 200px;
+    width: max-content;
+    max-width: 260px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    z-index: 10000010;
+    border: 1px solid #e0e0e0;
+    box-sizing: border-box;
+}
+
+.app-dropdown.open {
+    display: block;
+}
+
+.app-dropdown-header {
+    padding: 10px 14px;
+    background: #2c3e50;
+    color: #f1c40f;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-dropdown-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    border: none;
+    background: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: #2c3e50;
+    border-bottom: 1px solid #f0f0f0;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.app-dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.app-dropdown-item:hover {
+    background: #f5f7fa;
+}
+
+.app-dropdown-item.logout {
+    color: #c0392b;
+    border-top: 1px solid #eee;
+}
+
+.app-dropdown-item.bug-theme:hover {
+    background: #fdecea;
+}
+
+.app-dropdown-item.wbs-theme:hover {
+    background: #eaf2f8;
+}
+
+.app-shortcut-hint {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 5px;
+    font-size: 10px;
+    font-family: inherit;
+    font-weight: 600;
+    color: #888;
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    vertical-align: middle;
+    line-height: 1.4;
+}

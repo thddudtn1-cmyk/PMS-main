@@ -1,0 +1,37 @@
+/*
+ * 전역 다크모드
+ * - 이 앱은 동적 생성 UI(모달/테이블 등)에 인라인 스타일(흰 배경 등)이 광범위하게 박혀 있어
+ *   클래스 단위 오버라이드로는 전체를 덮기 어렵다.
+ * - 루트에 색상 반전 필터를 적용해 전체 UI를 다크 톤으로 만들고,
+ *   이미지/캔버스/영상 등 미디어는 다시 역반전하여 원래 색으로 보이게 한다.
+ */
+html.dark-mode {
+    filter: invert(1) hue-rotate(180deg);
+    background-color: #ffffff; /* 반전 후 어두운 배경이 되도록 흰색 지정 */
+}
+
+/* 미디어/캡처 화면은 역반전하여 원본 색상 유지 */
+html.dark-mode img,
+html.dark-mode video,
+html.dark-mode canvas,
+html.dark-mode svg image,
+html.dark-mode [style*="url("],
+html.dark-mode .bug-paint-canvas-container,
+html.dark-mode #bugPreviewImg {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* 스크롤바도 다크 톤으로 */
+html.dark-mode ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+html.dark-mode ::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 6px;
+}
+
+html.dark-mode ::-webkit-scrollbar-track {
+    background-color: #ddd;
+}

@@ -1,0 +1,28 @@
+[ {
+  "date" : "2026-07-02 14:58:13",
+  "devComment" : "",
+  "bugId" : "BUG_20260702_145813506",
+  "imagePath" : "/resources/bugReport/images/BUG_20260702_145813506/screen.png",
+  "reporter" : "손흥민",
+  "comment" : "로그인 아이디 : 손흥민\n메뉴 진입 경로 : 메인화면\n액션 순서 및 결함 내용 : 문구가 맘에 안들어요",
+  "assignee" : "손흥민",
+  "status" : "N"
+}, {
+  "date" : "2026-07-02 14:59:10",
+  "devComment" : "",
+  "bugId" : "BUG_20260702_145910042",
+  "imagePath" : "/resources/bugReport/images/BUG_20260702_145910042/screen.png",
+  "reporter" : "손흥민",
+  "comment" : "로그인 아이디 : \n메뉴 진입 경로 : \n액션 순서 및 결함 내용 :",
+  "assignee" : "손흥민",
+  "status" : "N"
+}, {
+  "date" : "2026-07-02 15:37:15",
+  "devComment" : "",
+  "bugId" : "BUG_20260702_153715259",
+  "imagePath" : "/resources/bugReport/images/BUG_20260702_153715259/screen.png",
+  "reporter" : "손흥민",
+  "comment" : "로그인 아이디 : \n메뉴 진입 경로 :\n액션 순서 및 결함 내용 :",
+  "assignee" : "김민재",
+  "status" : "N"
+} ]

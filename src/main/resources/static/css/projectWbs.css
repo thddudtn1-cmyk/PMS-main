@@ -1,0 +1,318 @@
+/* 프로젝트 WBS 작업관리 UI (버튼 위치는 appMenu.css 에서 관리) */
+.wbs-main-btn {
+    background-color: #2980b9;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+}
+
+.wbs-main-btn:hover {
+    background-color: #1f6dad !important;
+    transform: scale(1.05);
+    transition: all 0.2s;
+}
+
+.wbs-modal-content {
+    background: white;
+    width: 420px;
+    margin: 100px auto;
+    padding: 24px;
+    border-radius: 8px;
+    position: relative;
+}
+
+#wbsUploadModal {
+    display: none;
+    position: fixed;
+    z-index: 10000008;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+}
+
+#wbsDashboardModal {
+    display: none;
+    position: fixed;
+    z-index: 10000005;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+#wbsPaintModal {
+    display: none;
+    position: fixed;
+    z-index: 10000006;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+#wbsImageModal {
+    display: none;
+    position: fixed;
+    z-index: 10000007;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    text-align: center;
+    overflow: auto;
+}
+
+.wbs-dashboard-content {
+    background: white;
+    width: 92%;
+    max-height: 85vh;
+    margin: 4% auto;
+    padding: 20px 56px 20px 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.wbs-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-right: 8px;
+}
+
+.wbs-dashboard-header h2 {
+    margin: 0;
+    font-size: 18px;
+    flex: 1;
+    min-width: 200px;
+}
+
+#wbsDashboardActions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-right: 12px;
+}
+
+.wbs-table-wrap {
+    overflow: auto;
+    max-height: calc(85vh - 80px);
+}
+
+.wbs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.wbs-table th,
+.wbs-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.wbs-table th {
+    background: #ecf0f1;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.wbs-content-cell {
+    text-align: left;
+    max-width: 240px;
+    white-space: pre-wrap;
+    font-size: 12px;
+}
+
+.wbs-close {
+    position: absolute;
+    right: 16px;
+    top: 12px;
+    cursor: pointer;
+    font-size: 28px;
+    line-height: 1;
+    color: #666;
+    z-index: 10;
+    width: 32px;
+    height: 32px;
+    text-align: center;
+}
+
+.wbs-help {
+    font-size: 12px;
+    color: #666;
+    margin: 8px 0 12px;
+    line-height: 1.5;
+}
+
+.wbs-upload-actions {
+    margin-bottom: 14px;
+}
+
+.wbs-btn.template {
+    width: 100%;
+    margin: 0;
+    background: #fff;
+    color: #2980b9;
+    border: 1px solid #2980b9;
+    font-weight: 600;
+}
+
+.wbs-btn.template:hover {
+    background: #eaf2f8;
+}
+
+#wbsExcelFile {
+    width: 100%;
+    margin-bottom: 4px;
+    box-sizing: border-box;
+}
+
+.wbs-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #ecf0f1;
+    color: #2c3e50;
+    font-size: 13px;
+    margin-left: 4px;
+}
+
+.wbs-btn.primary {
+    background: #2980b9;
+    color: white;
+    width: 100%;
+    margin-top: 12px;
+    margin-left: 0;
+}
+
+.wbs-btn.small {
+    padding: 5px 8px;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.wbs-btn:hover {
+    opacity: 0.9;
+}
+
+.wbs-select {
+    padding: 5px;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.wbs-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.wbs-empty {
+    padding: 30px !important;
+    color: #888;
+}
+
+.wbs-paint-toolbar {
+    padding: 10px;
+    background: #ecf0f1;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.wbs-tool-btn {
+    padding: 8px;
+    cursor: pointer;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.wbs-tool-btn.active {
+    border: 2px solid #2980b9;
+}
+
+#wbsExcelFile {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.wbs-memo-cell {
+    min-width: 200px;
+    max-width: 280px;
+    text-align: left !important;
+}
+
+.wbs-memo-input {
+    width: 100%;
+    min-height: 70px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: inherit;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.wbs-memo-read {
+    text-align: left;
+    white-space: pre-wrap;
+    font-size: 12px;
+    color: #2c3e50;
+    max-height: 100px;
+    overflow-y: auto;
+}
+
+.wbs-memo-empty {
+    color: #aaa;
+}
+
+.wbs-action-cell {
+    min-width: 130px;
+}
+
+.wbs-btn.small.capture {
+    background: #16a085;
+    color: white;
+}
+
+#wbsPaintSaveLabel {
+    font-size: 13px;
+    color: #555;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.wbs-image-close {
+    right: 30px;
+    top: 20px;
+    color: white;
+    font-size: 40px;
+    width: auto;
+    height: auto;
+}
